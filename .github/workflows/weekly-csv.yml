@@ -1,0 +1,44 @@
+name: Process weekly CSV upload
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.csv"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-csv-processing
+  cancel-in-progress: false
+
+jobs:
+  process-weekly-csv:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate and merge weekly CSV files
+        run: python scripts/process_weekly_csv.py
+
+      - name: Save updated history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/weekly_history.csv reports/latest_import.json
+          if git diff --cached --quiet; then
+            echo "No history changes to save."
+          else
+            git commit -m "Process weekly CSV upload"
+            git push
+          fi
