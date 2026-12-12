@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "sources_processed": [
+    {
+      "file": "BORAHAE_V_weekly_upload_TEST_ONLY.csv",
+      "rows_read": 2
+    },
+    {
+      "file": "BORAHAE_V_weekly_upload_TEST_WEEK2.csv",
+      "rows_read": 2
+    }
+  ],
+  "existing_history_rows": 0,
+  "rows_after_merge": 4,
+  "duplicate_rows_removed": 0,
+  "history_file": "data/weekly_history.csv",
+  "note": "Test repository only. No real BORAHAE V chart data is included."
+}
