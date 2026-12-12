@@ -1,0 +1,3 @@
+title,date,platform,value,source,verification,country,chart_category,reporting_week
+TEST TRACK C,2026-12-19,Spotify,23456,TEST DATA - NOT REAL CHART DATA,TEST ONLY,Global,Test,2026-12-12_2026-12-19
+TEST TRACK D,2026-12-19,YouTube,78901,TEST DATA - NOT REAL CHART DATA,TEST ONLY,India,Test,2026-12-12_2026-12-19
