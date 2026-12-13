@@ -2,6 +2,10 @@
   "status": "success",
   "sources_processed": [
     {
+      "file": "BORAHAE_V_weekly_upload_TEST_BLANKS.csv",
+      "rows_read": 1
+    },
+    {
       "file": "BORAHAE_V_weekly_upload_TEST_ONLY.csv",
       "rows_read": 2
     },
@@ -10,9 +14,16 @@
       "rows_read": 2
     }
   ],
-  "existing_history_rows": 0,
-  "rows_after_merge": 4,
-  "duplicate_rows_removed": 0,
+  "existing_history_rows": 4,
+  "rows_after_merge": 5,
+  "duplicate_rows_removed": 4,
   "history_file": "data/weekly_history.csv",
+  "blank_optional_fields_allowed": true,
+  "required_fields": [
+    "title",
+    "date",
+    "platform",
+    "reporting_week"
+  ],
   "note": "Test repository only. No real BORAHAE V chart data is included."
 }
