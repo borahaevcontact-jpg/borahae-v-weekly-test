@@ -9,6 +9,7 @@ FIELDS = [
     "title", "date", "platform", "value", "source",
     "verification", "country", "chart_category", "reporting_week",
 ]
+REQUIRED_FIELDS = ["title", "date", "platform", "reporting_week"]
 ROOT = Path(".")
 DATA_DIR = ROOT / "data"
 REPORT_DIR = ROOT / "reports"
@@ -27,9 +28,9 @@ def read_csv(path):
             cleaned = {field: (row.get(field) or "").strip() for field in FIELDS}
             if not any(cleaned.values()):
                 continue
-            missing = [field for field in FIELDS if not cleaned[field]]
+            missing = [field for field in REQUIRED_FIELDS if not cleaned[field]]
             if missing:
-                raise ValueError(f"{path}:{line_no}: missing values in {missing}")
+                raise ValueError(f"{path}:{line_no}: missing required values in {missing}")
             try:
                 date.fromisoformat(cleaned["date"])
             except ValueError:
@@ -45,8 +46,6 @@ def main():
     combined = list(existing)
     sources = []
     for path in sorted(ROOT.glob("*.csv")):
-        if path.name == HISTORY.name:
-            continue
         rows = read_csv(path)
         combined.extend(rows)
         sources.append({"file": path.name, "rows_read": len(rows)})
@@ -76,6 +75,8 @@ def main():
         "rows_after_merge": len(unique),
         "duplicate_rows_removed": len(combined) - len(unique),
         "history_file": "data/weekly_history.csv",
+        "blank_optional_fields_allowed": True,
+        "required_fields": REQUIRED_FIELDS,
         "note": "Test repository only. No real BORAHAE V chart data is included."
     }
     REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
