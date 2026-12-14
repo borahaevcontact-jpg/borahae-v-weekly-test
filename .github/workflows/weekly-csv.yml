@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "BORAHAE_V_weekly_upload_20*.csv"
+      - "BORAHAE_V_Shazam_20*.csv"
   workflow_dispatch:
 
 permissions:
@@ -28,7 +29,7 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Validate and merge weekly CSV files
+      - name: Validate and merge weekly and Shazam CSV files
         run: python scripts/process_weekly_csv.py
 
       - name: Save updated history
