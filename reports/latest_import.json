@@ -12,11 +12,15 @@
     {
       "file": "BORAHAE_V_weekly_upload_TEST_WEEK2.csv",
       "rows_read": 2
+    },
+    {
+      "file": "BORAHAE_V_weekly_upload_TEST_WEEK4.csv",
+      "rows_read": 2
     }
   ],
-  "existing_history_rows": 4,
-  "rows_after_merge": 5,
-  "duplicate_rows_removed": 4,
+  "existing_history_rows": 5,
+  "rows_after_merge": 7,
+  "duplicate_rows_removed": 5,
   "history_file": "data/weekly_history.csv",
   "blank_optional_fields_allowed": true,
   "required_fields": [
