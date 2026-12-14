@@ -77,7 +77,7 @@ def main():
         "history_file": "data/weekly_history.csv",
         "blank_optional_fields_allowed": True,
         "required_fields": REQUIRED_FIELDS,
-        "note": "Test repository only. No real BORAHAE V chart data is included."
+        "note": "BORAHAE V verified weekly snapshots. Existing history is preserved; exact duplicate rows are removed."
     }
     REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
