@@ -3,12 +3,18 @@
   "sources_processed": [
     {
       "file": "BORAHAE_V_weekly_upload_2026-12-12.csv",
+      "type": "weekly master",
       "rows_read": 198
+    },
+    {
+      "file": "BORAHAE_V_Shazam_2026-11-28.csv",
+      "type": "Shazam",
+      "rows_read": 4
     }
   ],
-  "existing_history_rows_after_test_cleanup": 0,
+  "existing_history_rows_after_test_cleanup": 198,
   "rows_after_merge": 198,
-  "duplicate_rows_removed": 0,
+  "duplicate_rows_removed": 202,
   "history_file": "data/weekly_history.csv",
   "blank_optional_fields_allowed": true,
   "required_fields": [
@@ -17,5 +23,15 @@
     "platform",
     "reporting_week"
   ],
-  "note": "BORAHAE V verified weekly snapshots. Existing real history is preserved; exact duplicate rows are removed. TEST files are excluded."
+  "shazam_format": [
+    "index",
+    "title",
+    "date",
+    "currentRank",
+    "previousRank",
+    "status",
+    "source",
+    "notes"
+  ],
+  "note": "Weekly master and separate Shazam CSV uploads are normalized into one preserved history. Shazam currentRank is displayed as a chart rank; previousRank is not treated as a stream value. TEST files are excluded."
 }
