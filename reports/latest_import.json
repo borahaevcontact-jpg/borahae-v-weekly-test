@@ -6,9 +6,9 @@
       "rows_read": 198
     }
   ],
-  "existing_history_rows_after_test_cleanup": 156,
-  "rows_after_merge": 294,
-  "duplicate_rows_removed": 60,
+  "existing_history_rows_after_test_cleanup": 0,
+  "rows_after_merge": 198,
+  "duplicate_rows_removed": 0,
   "history_file": "data/weekly_history.csv",
   "blank_optional_fields_allowed": true,
   "required_fields": [
