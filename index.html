@@ -27,8 +27,8 @@ h2{font-size:17px;margin:0 0 12px;font-weight:650}.charts{display:grid;grid-temp
 <button class="tab active" data-platform="Spotify">Spotify</button><button class="tab" data-platform="YouTube">YouTube</button><button class="tab" data-platform="Apple Music">Apple Music</button><button class="tab" data-platform="iTunes">iTunes</button><button class="tab" data-platform="Shazam">Shazam</button><button class="tab" data-platform="Sources & method">Sources &amp; method</button>
 </nav>
 <section id="dashboard"><h2 id="sectionTitle">Spotify streams</h2><div class="charts"><div class="panel"><h3 id="leftTitle">Top tracks · latest cumulative streams</h3><div id="leftChart"></div></div><div class="panel"><h3 id="rightTitle">Weekly stream increase</h3><div id="rightChart"></div></div></div><div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><div class="actions"><button class="action" id="downloadCsv">Download visible data (CSV)</button><button class="action" id="downloadHistory">Download full history (CSV)</button></div></section>
-<section id="method" hidden class="panel"><h2>Sources &amp; method</h2><p>Figures are shown only when supplied in the weekly source CSV. Blank values remain blank; no estimates are added. Weekly changes are calculated only when the same track or chart entry has comparable snapshots. Country positions are kept separate by country.</p><p>Reporting boundary: Sunday, 12:00 AM KST. The snapshot date comes from the source data, not the time the CSV was uploaded.</p><p>This is an independent, fan-managed tracker. BORAHAE V does not own the music or chart data, is not affiliated with streaming platforms, and does not receive monetary benefits.</p></section>
-<p class="foot">BORAHAE V · Independent fan project · Test dashboard until real weekly data is added.</p>
+<section id="method" hidden class="panel"><h2>Sources &amp; method</h2><p>Figures are shown only when supplied in verified source snapshots. Blank values remain blank; no estimates are added. Spotify streams and YouTube views are compared with the prior snapshot. Apple Music, iTunes and Shazam are displayed as chart ranks, where a lower number means a higher position. Country positions are kept separate by country.</p><p>Reporting boundary: Sunday, 12:00 AM KST. The snapshot date comes from the source data, not the time the CSV was uploaded.</p><p>This is an independent, fan-managed tracker. BORAHAE V does not own the music or chart data, is not affiliated with streaming platforms, and does not receive monetary benefits.</p></section>
+<p class="foot">BORAHAE V · Independent fan project · Verified weekly snapshots and chart positions.</p>
 </main>
 <script>
 const DATA_URL='data/weekly_history.csv';let allRows=[],visibleRows=[],active='Spotify';
@@ -44,11 +44,20 @@ const sorted=[...items].sort((a,b)=>Number(a.value)-Number(b.value)).slice(0,20)
 el.innerHTML=sorted.map(x=>'<div class="barrow"><div class="trackname">'+esc(x.name)+'</div><div class="barbg"><div class="bar" style="width:'+Math.max(4,(max-Number(x.value)+1)/max*100)+'%"></div></div><div class="barvalue">#'+fmt(x.value)+'</div></div>').join('')
 }
 function render(){
-const rows=platformRows(),dates=latestDates(rows),latest=dates[0],prev=dates[1],newest=rows.filter(r=>r.date===latest),old=rows.filter(r=>r.date===prev);
+const selectedPeriod=document.getElementById('period').value,country=document.getElementById('country').value;
+const allPlatformRows=allRows.filter(r=>r.platform===active&&(country==='all'||r.country===country));
+const scope=selectedPeriod==='all'?allPlatformRows:allPlatformRows.filter(r=>r.reporting_week===selectedPeriod);
+const dates=latestDates(scope),latest=dates[0];let prev=dates[1],old=[];
+if(prev){old=scope.filter(r=>r.date===prev)}
+else if(selectedPeriod!=='all'&&latest){
+const priorWeeks=unique(allPlatformRows.filter(r=>r.reporting_week<selectedPeriod).map(r=>r.reporting_week)).sort().reverse();
+if(priorWeeks.length){const priorRows=allPlatformRows.filter(r=>r.reporting_week===priorWeeks[0]);prev=latestDates(priorRows)[0];if(prev)old=priorRows.filter(r=>r.date===prev)}
+}
+const newest=scope.filter(r=>r.date===latest);
 const rankMode=['Apple Music','iTunes','Shazam'].includes(active);
 document.getElementById('sectionTitle').textContent=active==='Sources & method'?'Sources & method':active==='YouTube'?'YouTube views':active==='Shazam'?'Shazam chart positions':active==='Apple Music'?'Apple Music chart positions':active==='iTunes'?'iTunes chart positions':'Spotify streams';
-document.getElementById('snapshot').textContent=latest?'Reporting snapshot: '+latest+(prev?' · Previous snapshot: '+prev:' · No earlier snapshot in this selection'):'No reporting data available';
-document.getElementById('status').textContent='Loaded '+visibleRows.length+' rows from weekly history · '+(allRows.some(r=>(r.verification||'').toLowerCase().includes('test'))?'TEST DATA — not real chart figures':'Source data loaded');
+document.getElementById('snapshot').textContent=latest?'Reporting snapshot: '+latest+(prev?' · Previous snapshot: '+prev:' · No earlier snapshot available'):'No reporting data available';
+document.getElementById('status').textContent='Loaded '+visibleRows.length+' rows from weekly history · '+(allRows.some(r=>(r.verification||'').toLowerCase().includes('test'))?'TEST DATA — not real chart figures':'Verified source data loaded');
 const metric=(label,value,sub)=>'<div class="card"><div class="eyebrow">'+label+'</div><div class="metric">'+value+'</div><div class="sub">'+sub+'</div></div>';
 if(rankMode){
 const countries=unique(newest.map(r=>r.country));
@@ -57,7 +66,8 @@ document.getElementById('leftTitle').textContent='Best chart positions · lower 
 document.getElementById('rightTitle').textContent='Chart entries by country';
 const rankItems=newest.filter(r=>r.value!==''&&Number.isFinite(Number(r.value))).map(r=>({name:r.title+(r.country?' · '+r.country:''),value:Number(r.value)}));
 drawRankBars(document.getElementById('leftChart'),rankItems);
-drawRankBars(document.getElementById('rightChart'),rankItems);
+const countryCounts=Object.entries(newest.reduce((a,r)=>{if(r.country)a[r.country]=(a[r.country]||0)+1;return a},{})).map(([name,value])=>({name,value})).sort((a,b)=>b.value-a.value);
+drawBars(document.getElementById('rightChart'),countryCounts);
 document.getElementById('thead').innerHTML='<tr><th>Song / album</th><th>Chart type</th><th>Country</th><th>Rank</th></tr>';
 document.getElementById('tbody').innerHTML=[...newest].sort((a,b)=>Number(a.value)-Number(b.value)).map(n=>'<tr><td>'+esc(n.title)+'</td><td>'+esc(n.chart_category)+'</td><td>'+esc(n.country)+'</td><td class="num">#'+fmt(n.value)+'</td></tr>').join('')||'<tr><td colspan="4">No chart positions for this selection.</td></tr>';
 }else{
