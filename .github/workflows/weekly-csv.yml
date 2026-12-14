@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "*.csv"
+      - "BORAHAE_V_weekly_upload_20*.csv"
   workflow_dispatch:
 
 permissions:
