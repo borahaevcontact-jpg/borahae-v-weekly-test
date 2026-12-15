@@ -138,14 +138,17 @@ document.getElementById('audienceTable').innerHTML=sorted.map(r=>{
 function renderCountryInterest(){
  const period=document.getElementById("period").value;
  const countryFilter=document.getElementById("country").value;
- const trendRows=countryInterestRows.filter(r=>(period==="all"||r.reporting_week===period)&&(countryFilter==="all"||r.country===countryFilter));
- const chartRows=allRows.filter(r=>r.country&&r.country!=="Global"&&(period==="all"||r.reporting_week===period)&&(countryFilter==="all"||r.country===countryFilter)&&["Apple Music","iTunes","Shazam","Spotify","YouTube"].includes(r.platform));
- const dates=[...new Set(trendRows.map(r=>r.date))].sort().reverse(),latest=dates[0],previous=dates[1];
+ const weeks=[...new Set([...allRows,...countryInterestRows].map(r=>r.reporting_week).filter(Boolean))].sort().reverse();
+ const selectedWeek=period==="all"?weeks[0]:period,previousWeek=weeks[weeks.indexOf(selectedWeek)+1];
+ const trendRows=countryInterestRows.filter(r=>r.reporting_week===selectedWeek&&(countryFilter==="all"||r.country===countryFilter));
+ const previousTrendRows=countryInterestRows.filter(r=>r.reporting_week===previousWeek&&(countryFilter==="all"||r.country===countryFilter));
+ const chartRows=allRows.filter(r=>r.country&&r.country!=="Global"&&r.reporting_week===selectedWeek&&(countryFilter==="all"||r.country===countryFilter)&&["Apple Music","iTunes","Shazam","Spotify","YouTube"].includes(r.platform));
+ const latest=[...new Set(trendRows.map(r=>r.date))].sort().reverse()[0];
  const latestTrend=trendRows.filter(r=>r.date===latest&&r.interest_index!==""&&Number.isFinite(Number(r.interest_index)));
  const countries=[...new Set([...latestTrend.map(r=>r.country),...chartRows.map(r=>r.country)])].sort();
  const rows=countries.map(country=>{
   const t=latestTrend.filter(r=>r.country===country).sort((a,b)=>a.search_term.localeCompare(b.search_term))[0];
-  const p=trendRows.filter(r=>r.country===country&&r.date===previous&&r.search_term===(t?.search_term||"Kim Taehyung")&&r.interest_index!=="").sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const p=previousTrendRows.filter(r=>r.country===country&&r.search_term===(t?.search_term||"Kim Taehyung")&&r.interest_index!=="").sort((a,b)=>b.date.localeCompare(a.date))[0];
   const charts=chartRows.filter(r=>r.country===country),platforms=[...new Set(charts.map(r=>r.platform))],delta=t&&p?Number(t.interest_index)-Number(p.interest_index):null;
   return {country,index:t?Number(t.interest_index):null,delta,chartCount:charts.length,platforms};
  });
