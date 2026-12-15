@@ -142,7 +142,9 @@ function renderCountryInterest(){
  const selectedWeek=period==="all"?weeks[0]:period,previousWeek=weeks[weeks.indexOf(selectedWeek)+1];
  const trendRows=countryInterestRows.filter(r=>r.reporting_week===selectedWeek&&(countryFilter==="all"||r.country===countryFilter));
  const previousTrendRows=countryInterestRows.filter(r=>r.reporting_week===previousWeek&&(countryFilter==="all"||r.country===countryFilter));
- const chartRows=allRows.filter(r=>r.country&&r.country!=="Global"&&r.reporting_week===selectedWeek&&(countryFilter==="all"||r.country===countryFilter)&&["Apple Music","iTunes","Shazam","Spotify","YouTube"].includes(r.platform));
+ const chartRowsRaw=allRows.filter(r=>r.country&&r.country!=="Global"&&r.reporting_week===selectedWeek&&(countryFilter==="all"||r.country===countryFilter)&&["Apple Music","iTunes","Shazam","Spotify","YouTube"].includes(r.platform)).sort((a,b)=>b.date.localeCompare(a.date));
+ const chartMap=new Map();chartRowsRaw.forEach(r=>{const key=[r.country,r.platform,r.title,r.chart_category].join("|");if(!chartMap.has(key))chartMap.set(key,r)});
+ const chartRows=[...chartMap.values()];
  const latest=[...new Set(trendRows.map(r=>r.date))].sort().reverse()[0];
  const latestTrend=trendRows.filter(r=>r.date===latest&&r.interest_index!==""&&Number.isFinite(Number(r.interest_index)));
  const countries=[...new Set([...latestTrend.map(r=>r.country),...chartRows.map(r=>r.country)])].sort();
