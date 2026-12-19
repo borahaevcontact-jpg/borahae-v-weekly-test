@@ -7,14 +7,19 @@
       "rows_read": 198
     },
     {
+      "file": "BORAHAE_V_weekly_upload_2026-12-19_itunes.csv",
+      "type": "weekly master",
+      "rows_read": 37
+    },
+    {
       "file": "BORAHAE_V_Shazam_2026-11-28.csv",
       "type": "Shazam",
       "rows_read": 4
     }
   ],
   "existing_history_rows_after_test_cleanup": 198,
-  "rows_after_merge": 198,
-  "duplicate_rows_removed": 202,
+  "rows_after_merge": 247,
+  "duplicate_rows_removed": 190,
   "history_file": "data/weekly_history.csv",
   "blank_optional_fields_allowed": true,
   "required_fields": [
