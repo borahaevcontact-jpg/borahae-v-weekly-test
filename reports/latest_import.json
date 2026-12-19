@@ -15,10 +15,15 @@
       "file": "BORAHAE_V_Shazam_2026-11-28.csv",
       "type": "Shazam",
       "rows_read": 4
+    },
+    {
+      "file": "BORAHAE_V_weekly_upload_2026-12-19_itunes.csv",
+      "type": "weekly master · iTunes only",
+      "rows_read": 37
     }
   ],
   "existing_history_rows_after_test_cleanup": 198,
-  "rows_after_merge": 247,
+  "rows_after_merge": 284,
   "duplicate_rows_removed": 190,
   "history_file": "data/weekly_history.csv",
   "blank_optional_fields_allowed": true,
@@ -38,5 +43,5 @@
     "source",
     "notes"
   ],
-  "note": "Weekly master and separate Shazam CSV uploads are normalized into one preserved history. Shazam currentRank is displayed as a chart rank; previousRank is not treated as a stream value. TEST files are excluded."
+  "note": "Existing historical records preserved. Added the 2026-12-18 iTunes songs and album chart snapshot from Kworb; iTunes remains separate from Apple Music."
 }
