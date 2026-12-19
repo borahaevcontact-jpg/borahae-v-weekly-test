@@ -15,6 +15,34 @@
       "rows": 37,
       "source": "https://www.kworb.net/itunes/artist/v.html",
       "status": "verified"
+    },
+    {
+      "platform": "Apple Music",
+      "snapshot_date": "2026-12-18",
+      "rows": 4,
+      "source": "https://www.kworb.net/itunes/artist/v.html",
+      "status": "verified"
+    },
+    {
+      "platform": "Shazam",
+      "snapshot_date": "2026-12-18",
+      "rows": 2,
+      "source": "https://www.kworb.net/itunes/artist/v.html",
+      "status": "verified"
+    },
+    {
+      "platform": "Deezer",
+      "snapshot_date": "2026-12-18",
+      "rows": 8,
+      "source": "https://www.kworb.net/itunes/artist/v.html",
+      "status": "verified"
+    },
+    {
+      "platform": "iTunes K-Pop genre chart",
+      "snapshot_date": "2026-12-19",
+      "rows": 19,
+      "source": "https://www.soundborders.com/kpop/artist/v",
+      "status": "verified; highest V song per market only"
     }
   ],
   "audience_snapshots": [
@@ -42,9 +70,9 @@
   ],
   "country_interest": {
     "google_trends": "Not populated for 2026-12-12 to 2026-12-19: an official Google Trends export using the consistent query 'Kim Taehyung' and the same geography/time window has not been obtained. No country scores were inferred or fabricated.",
-    "chart_signals": "Country chart appearances are derived only from platform-aligned rows in weekly_history.csv. Current reporting week currently has verified Spotify and iTunes snapshots only; no current-week Apple Music, Shazam, Deezer or YouTube country rows are claimed."
+    "chart_signals": "Current-week country chart rows include Spotify (Dec 17), iTunes general charts (Dec 18), Apple Music (Dec 18), Shazam (Dec 18), Deezer (Dec 18), and iTunes Store K-Pop genre chart (Dec 19; highest V song per market only). These are platform-specific chart appearances, not audience-location estimates. TIDAL and YouTube country-chart rows are not included because a V-specific current-week country position was not verified."
   },
   "history_file": "data/weekly_history.csv",
   "audience_file": "data/audience_growth.csv",
-  "note": "Historical rows retained. Current-week verified chart snapshots: Spotify (2026-12-17) and iTunes (2026-12-18). Spotify audience comparison uses a community daily snapshot for Dec 12 and a public tracker snapshot for Dec 17; V - Topic subscriber count is rounded to 2.9M and is baseline-only. Google Trends country data remains blank until a matching official CSV export is available. No unavailable values have been estimated."
+  "note": "Historical rows retained. Current reporting week now includes verified Spotify and iTunes general-chart snapshots plus additional Apple Music, Shazam, Deezer and iTunes Store K-Pop genre-chart country positions. SoundBorders iTunes K-Pop rows are download-sales genre-chart ranks and are explicitly separate from Apple Music streaming charts. Google Trends country data remains blank until a matching official CSV export is obtained. TIDAL and YouTube country positions are not fabricated."
 }
