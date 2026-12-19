@@ -7,11 +7,6 @@
       "rows_read": 198
     },
     {
-      "file": "BORAHAE_V_weekly_upload_2026-12-19_itunes.csv",
-      "type": "weekly master",
-      "rows_read": 37
-    },
-    {
       "file": "BORAHAE_V_Shazam_2026-11-28.csv",
       "type": "Shazam",
       "rows_read": 4
@@ -22,9 +17,9 @@
       "rows_read": 37
     }
   ],
-  "existing_history_rows_after_test_cleanup": 198,
+  "existing_history_rows_after_test_cleanup": 247,
   "rows_after_merge": 284,
-  "duplicate_rows_removed": 190,
+  "duplicate_rows_removed": 202,
   "history_file": "data/weekly_history.csv",
   "blank_optional_fields_allowed": true,
   "required_fields": [
@@ -43,5 +38,5 @@
     "source",
     "notes"
   ],
-  "note": "Existing historical records preserved. Added the 2026-12-18 iTunes songs and album chart snapshot from Kworb; iTunes remains separate from Apple Music."
+  "note": "Existing historical records preserved. Added 37 iTunes chart entries from the 2026-12-18 Kworb snapshot: 29 song chart ranks and 8 Layover - EP album chart ranks. iTunes remains separate from Apple Music."
 }
