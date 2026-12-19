@@ -43,6 +43,13 @@
       "rows": 19,
       "source": "https://www.soundborders.com/kpop/artist/v",
       "status": "verified; highest V song per market only"
+    },
+    {
+      "platform": "YouTube",
+      "snapshot_date": "2026-12-19",
+      "rows": 7,
+      "source": "https://kworb.net/youtube/artist/bighitentertainment.html",
+      "status": "verified; seven tracked official solo MVs"
     }
   ],
   "audience_snapshots": [
@@ -74,5 +81,5 @@
   },
   "history_file": "data/weekly_history.csv",
   "audience_file": "data/audience_growth.csv",
-  "note": "Historical rows retained. Current reporting week now includes verified Spotify and iTunes general-chart snapshots plus additional Apple Music, Shazam, Deezer and iTunes Store K-Pop genre-chart country positions. SoundBorders iTunes K-Pop rows are download-sales genre-chart ranks and are explicitly separate from Apple Music streaming charts. Google Trends country data remains blank until a matching official CSV export is obtained. TIDAL and YouTube country positions are not fabricated."
+  "note": "Historical rows retained. Current reporting week now includes verified Spotify and iTunes general-chart snapshots plus additional Apple Music, Shazam, Deezer and iTunes Store K-Pop genre-chart country positions. SoundBorders iTunes K-Pop rows are download-sales genre-chart ranks and are explicitly separate from Apple Music streaming charts. Google Trends country data remains blank until a matching official CSV export is obtained. TIDAL and YouTube country positions are not fabricated. YouTube current-week view snapshot added for seven tracked official solo music videos from Kworb on 2026-12-19; this is a video-view snapshot, not YouTube country chart data. V - Topic subscriber count remains rounded at 2.9M and is not a measurable weekly growth figure."
 }
