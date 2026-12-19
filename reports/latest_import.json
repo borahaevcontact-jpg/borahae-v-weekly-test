@@ -1,44 +1,43 @@
 {
   "status": "success",
   "reporting_week": "2026-12-12_2026-12-19",
-  "sources_processed": [
+  "platform_snapshots": [
     {
-      "file": "Kworb Spotify artist songs page",
-      "type": "Spotify streams",
+      "platform": "Spotify",
       "snapshot_date": "2026-12-17",
-      "rows_added": 29
+      "rows": 29,
+      "source": "https://kworb.net/spotify/artist/3JsHnjpbhX4SnySpvpa9DK_songs.html",
+      "status": "verified"
     },
     {
-      "file": "Kworb V chart positions page",
-      "type": "Apple Music chart ranks",
+      "platform": "iTunes",
       "snapshot_date": "2026-12-18",
-      "rows_added": 5
-    },
-    {
-      "file": "Kworb V chart positions page",
-      "type": "Deezer chart ranks",
-      "snapshot_date": "2026-12-18",
-      "rows_added": 17
-    },
-    {
-      "file": "Kworb V chart positions page",
-      "type": "Shazam chart ranks",
-      "snapshot_date": "2026-12-18",
-      "rows_added": 13
-    },
-    {
-      "file": "Kworb Big Hit YouTube statistics",
-      "type": "Kim Taehyung solo official MV views",
-      "snapshot_date": "2026-12-19",
-      "rows_added": 7
-    },
-    {
-      "file": "BORAHAE_V_weekly_upload_2026-12-19_itunes.csv",
-      "type": "iTunes chart ranks",
-      "snapshot_date": "2026-12-18",
-      "rows_added": 37
+      "rows": 37,
+      "source": "https://www.kworb.net/itunes/artist/v.html",
+      "status": "verified"
     }
   ],
+  "audience_snapshots": [
+    {
+      "account": "Spotify Artist",
+      "snapshot_date": "2026-12-17",
+      "value": 22873274,
+      "source": "https://spotify.checkleaked.cc/artists/3JsHnjpbhX4SnySpvpa9DK",
+      "status": "verified global baseline"
+    },
+    {
+      "account": "V - Topic",
+      "snapshot_date": "2026-12-17",
+      "value": "2.9M (rounded public display)",
+      "source": "https://www.youtube.com/channel/UCFqldK305KOVQXbAIGi-flg",
+      "status": "rounded baseline only; no precise weekly growth"
+    }
+  ],
+  "country_interest": {
+    "google_trends": "Not populated: official Google Trends country CSV export for the same search term, geography, and comparison window has not been obtained. No country scores were estimated.",
+    "chart_signals": "Dashboard derives country chart appearances from the platform-specific rows in weekly_history.csv. Current-week Apple Music, Deezer, Shazam and YouTube rows were removed because the cited source did not match those platforms or the requested V - Topic scope."
+  },
   "history_file": "data/weekly_history.csv",
-  "note": "Preserved prior history. Added current-week verified rows for Spotify, Apple Music, iTunes, Shazam, Deezer, and YouTube. TIDAL was not populated because a matching verifiable public music-chart snapshot was not found. Audience Growth and Country Interest remain unchanged because no verified weekly CSV snapshots were available."
+  "audience_file": "data/audience_growth.csv",
+  "note": "Previous historical rows retained. Only current-week rows with source/platform alignment are retained in the current reporting period. Google Trends data must be exported from Google Trends and checked before import."
 }
