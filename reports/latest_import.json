@@ -20,10 +20,17 @@
   "audience_snapshots": [
     {
       "account": "Spotify Artist",
+      "snapshot_date": "2026-12-12",
+      "value": 22822253,
+      "source": "https://www.teapawt.org/vampttae",
+      "status": "community tracker daily snapshot; not official Spotify export"
+    },
+    {
+      "account": "Spotify Artist",
       "snapshot_date": "2026-12-17",
       "value": 22873274,
       "source": "https://spotify.checkleaked.cc/artists/3JsHnjpbhX4SnySpvpa9DK",
-      "status": "verified global baseline"
+      "status": "public tracker snapshot; 22,873,274 followers"
     },
     {
       "account": "V - Topic",
@@ -34,10 +41,10 @@
     }
   ],
   "country_interest": {
-    "google_trends": "Not populated: official Google Trends country CSV export for the same search term, geography, and comparison window has not been obtained. No country scores were estimated.",
-    "chart_signals": "Dashboard derives country chart appearances from the platform-specific rows in weekly_history.csv. Current-week Apple Music, Deezer, Shazam and YouTube rows were removed because the cited source did not match those platforms or the requested V - Topic scope."
+    "google_trends": "Not populated for 2026-12-12 to 2026-12-19: an official Google Trends export using the consistent query 'Kim Taehyung' and the same geography/time window has not been obtained. No country scores were inferred or fabricated.",
+    "chart_signals": "Country chart appearances are derived only from platform-aligned rows in weekly_history.csv. Current reporting week currently has verified Spotify and iTunes snapshots only; no current-week Apple Music, Shazam, Deezer or YouTube country rows are claimed."
   },
   "history_file": "data/weekly_history.csv",
   "audience_file": "data/audience_growth.csv",
-  "note": "Previous historical rows retained. Only current-week rows with source/platform alignment are retained in the current reporting period. Google Trends data must be exported from Google Trends and checked before import."
+  "note": "Historical rows retained. Current-week verified chart snapshots: Spotify (2026-12-17) and iTunes (2026-12-18). Spotify audience comparison uses a community daily snapshot for Dec 12 and a public tracker snapshot for Dec 17; V - Topic subscriber count is rounded to 2.9M and is baseline-only. Google Trends country data remains blank until a matching official CSV export is available. No unavailable values have been estimated."
 }
