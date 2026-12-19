@@ -1,42 +1,44 @@
 {
   "status": "success",
+  "reporting_week": "2026-12-12_2026-12-19",
   "sources_processed": [
     {
-      "file": "BORAHAE_V_weekly_upload_2026-12-12.csv",
-      "type": "weekly master",
-      "rows_read": 198
+      "file": "Kworb Spotify artist songs page",
+      "type": "Spotify streams",
+      "snapshot_date": "2026-12-17",
+      "rows_added": 29
     },
     {
-      "file": "BORAHAE_V_Shazam_2026-11-28.csv",
-      "type": "Shazam",
-      "rows_read": 4
+      "file": "Kworb V chart positions page",
+      "type": "Apple Music chart ranks",
+      "snapshot_date": "2026-12-18",
+      "rows_added": 5
+    },
+    {
+      "file": "Kworb V chart positions page",
+      "type": "Deezer chart ranks",
+      "snapshot_date": "2026-12-18",
+      "rows_added": 17
+    },
+    {
+      "file": "Kworb V chart positions page",
+      "type": "Shazam chart ranks",
+      "snapshot_date": "2026-12-18",
+      "rows_added": 13
+    },
+    {
+      "file": "Kworb Big Hit YouTube statistics",
+      "type": "Kim Taehyung solo official MV views",
+      "snapshot_date": "2026-12-19",
+      "rows_added": 7
     },
     {
       "file": "BORAHAE_V_weekly_upload_2026-12-19_itunes.csv",
-      "type": "weekly master · iTunes only",
-      "rows_read": 37
+      "type": "iTunes chart ranks",
+      "snapshot_date": "2026-12-18",
+      "rows_added": 37
     }
   ],
-  "existing_history_rows_after_test_cleanup": 247,
-  "rows_after_merge": 284,
-  "duplicate_rows_removed": 202,
   "history_file": "data/weekly_history.csv",
-  "blank_optional_fields_allowed": true,
-  "required_fields": [
-    "title",
-    "date",
-    "platform",
-    "reporting_week"
-  ],
-  "shazam_format": [
-    "index",
-    "title",
-    "date",
-    "currentRank",
-    "previousRank",
-    "status",
-    "source",
-    "notes"
-  ],
-  "note": "Existing historical records preserved. Added 37 iTunes chart entries from the 2026-12-18 Kworb snapshot: 29 song chart ranks and 8 Layover - EP album chart ranks. iTunes remains separate from Apple Music."
+  "note": "Preserved prior history. Added current-week verified rows for Spotify, Apple Music, iTunes, Shazam, Deezer, and YouTube. TIDAL was not populated because a matching verifiable public music-chart snapshot was not found. Audience Growth and Country Interest remain unchanged because no verified weekly CSV snapshots were available."
 }
