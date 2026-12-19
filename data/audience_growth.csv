@@ -1,3 +1,4 @@
 date,platform,account,country,metric,value,source,verification,reporting_week
 "2026-12-17","Spotify","Spotify Artist","Global","Followers","22873274","https://spotify.checkleaked.cc/artists/3JsHnjpbhX4SnySpvpa9DK","Verified","2026-12-12_2026-12-19"
 "2026-12-17","YouTube","V - Topic","Global","Subscribers","2900000","https://www.youtube.com/channel/UCFqldK305KOVQXbAIGi-flg","Verified (public count rounded to 2.9M; baseline only)","2026-12-12_2026-12-19"
+"2026-12-12","Spotify","Spotify Artist","Global","Followers","22822253","https://www.teapawt.org/vampttae","Community tracker snapshot (daily count posted Dec 15; public tracker cross-check on Dec 17)","2026-12-12_2026-12-19"
