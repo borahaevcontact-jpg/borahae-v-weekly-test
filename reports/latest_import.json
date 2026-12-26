@@ -1,85 +1,47 @@
 {
   "status": "success",
-  "reporting_week": "2026-12-12_2026-12-19",
-  "platform_snapshots": [
+  "sources_processed": [
     {
-      "platform": "Spotify",
-      "snapshot_date": "2026-12-17",
-      "rows": 29,
-      "source": "https://kworb.net/spotify/artist/3JsHnjpbhX4SnySpvpa9DK_songs.html",
-      "status": "verified"
+      "file": "BORAHAE_V_weekly_upload_2026-12-12.csv",
+      "type": "weekly master",
+      "rows_read": 198
     },
     {
-      "platform": "iTunes",
-      "snapshot_date": "2026-12-18",
-      "rows": 37,
-      "source": "https://www.kworb.net/itunes/artist/v.html",
-      "status": "verified"
+      "file": "BORAHAE_V_weekly_upload_2026-12-19_itunes.csv",
+      "type": "weekly master",
+      "rows_read": 37
     },
     {
-      "platform": "Apple Music",
-      "snapshot_date": "2026-12-18",
-      "rows": 4,
-      "source": "https://www.kworb.net/itunes/artist/v.html",
-      "status": "verified"
+      "file": "BORAHAE_V_weekly_upload_2026-12-26.csv",
+      "type": "weekly master",
+      "rows_read": 100
     },
     {
-      "platform": "Shazam",
-      "snapshot_date": "2026-12-18",
-      "rows": 2,
-      "source": "https://www.kworb.net/itunes/artist/v.html",
-      "status": "verified"
-    },
-    {
-      "platform": "Deezer",
-      "snapshot_date": "2026-12-18",
-      "rows": 8,
-      "source": "https://www.kworb.net/itunes/artist/v.html",
-      "status": "verified"
-    },
-    {
-      "platform": "iTunes K-Pop genre chart",
-      "snapshot_date": "2026-12-19",
-      "rows": 19,
-      "source": "https://www.soundborders.com/kpop/artist/v",
-      "status": "verified; highest V song per market only"
-    },
-    {
-      "platform": "YouTube",
-      "snapshot_date": "2026-12-19",
-      "rows": 7,
-      "source": "https://kworb.net/youtube/artist/bighitentertainment.html",
-      "status": "verified; seven tracked official solo MVs"
+      "file": "BORAHAE_V_Shazam_2026-11-28.csv",
+      "type": "Shazam",
+      "rows_read": 4
     }
   ],
-  "audience_snapshots": [
-    {
-      "account": "Spotify Artist",
-      "snapshot_date": "2026-12-12",
-      "value": 22822253,
-      "source": "https://www.teapawt.org/vampttae",
-      "status": "community tracker daily snapshot; not official Spotify export"
-    },
-    {
-      "account": "Spotify Artist",
-      "snapshot_date": "2026-12-17",
-      "value": 22873274,
-      "source": "https://spotify.checkleaked.cc/artists/3JsHnjpbhX4SnySpvpa9DK",
-      "status": "public tracker snapshot; 22,873,274 followers"
-    },
-    {
-      "account": "V - Topic",
-      "snapshot_date": "2026-12-17",
-      "value": "2.9M (rounded public display)",
-      "source": "https://www.youtube.com/channel/UCFqldK305KOVQXbAIGi-flg",
-      "status": "rounded baseline only; no precise weekly growth"
-    }
-  ],
-  "country_interest": {
-    "google_trends": "Not populated for 2026-12-12 to 2026-12-19: an official Google Trends export using the consistent query 'Kim Taehyung' and the same geography/time window has not been obtained. No country scores were inferred or fabricated.",
-    "chart_signals": "Current-week country chart rows include Spotify (Dec 17), iTunes general charts (Dec 18), Apple Music (Dec 18), Shazam (Dec 18), Deezer (Dec 18), and iTunes Store K-Pop genre chart (Dec 19; highest V song per market only). These are platform-specific chart appearances, not audience-location estimates. TIDAL and YouTube country-chart rows are not included because a V-specific current-week country position was not verified."
-  },
+  "existing_history_rows_after_test_cleanup": 316,
+  "rows_after_merge": 416,
+  "duplicate_rows_removed": 239,
   "history_file": "data/weekly_history.csv",
-  "audience_file": "data/audience_growth.csv",
-  "note": "Historical rows retained. Current reporting week now includes verified Spotify and iTunes general-chart snapshots plus additional Apple Music, Shazam, Deezer and iTunes Store K-Pop genre-chart country positions. SoundBorders iTunes K-Pop rows are download-sales genre-chart ranks and are explicitly separate from Apple Music streaming charts. Google Trends country data remains blank until a matching official CSV export is obtained. TIDAL and YouTube country positions are not fabricated. YouTube current-week view snapshot added for seven tracked official solo music videos from Kworb on 2026-12-19; this is a video-view snapshot, not YouTube country chart data. V - Topic subscriber count remains rounded at 2.9M and is not a measurable weekly growth figure."
+  "blank_optional_fields_allowed": true,
+  "required_fields": [
+    "title",
+    "date",
+    "platform",
+    "reporting_week"
+  ],
+  "shazam_format": [
+    "index",
+    "title",
+    "date",
+    "currentRank",
+    "previousRank",
+    "status",
+    "source",
+    "notes"
+  ],
+  "note": "Weekly master and separate Shazam CSV uploads are normalized into one preserved history. Shazam currentRank is displayed as a chart rank; previousRank is not treated as a stream value. TEST files are excluded."
 }
